@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Eye, Pencil, Trash2, RotateCcw } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Eye, Pencil, Trash2, RotateCcw, Plus } from 'lucide-react';
 import api, { getApiErrorMessage } from '../api/client';
 import type { CompanyProfile, Invoice, InvoiceCreate, Ledger, LedgerCreate, PaginatedInvoices, Payment, PaymentCreate, Product } from '../types/api';
 import InvoicePreview from '../components/InvoicePreview';
@@ -28,6 +29,7 @@ function createItem(id: number, productId = '', unitPrice = ''): InvoiceFormItem
 }
 
 export default function InvoicesPage() {
+  const navigate = useNavigate();
   const { activeFY } = useFY();
   const [products, setProducts] = useState<Product[]>([]);
   const [ledgers, setLedgers] = useState<Ledger[]>([]);
@@ -878,6 +880,13 @@ export default function InvoicesPage() {
                         <span className="invoice-meta-chip">Date {new Date(invoice.invoice_date).toLocaleDateString()}</span>
                         <span className="invoice-meta-chip">GST {invoice.ledger?.gst || invoice.ledger_gst || 'N/A'}</span>
                         <span className="invoice-meta-chip">Phone {invoice.ledger?.phone_number || invoice.ledger_phone || 'N/A'}</span>
+                        {invoice.voucher_type === 'sales' && (
+                          <span className="invoice-meta-chip" title={`Credit Status: ${invoice.credit_status || 'not_credited'}`}>
+                            {invoice.credit_status === 'fully_credited' && '✓ Fully Credited'}
+                            {invoice.credit_status === 'partially_credited' && '◐ Partially Credited'}
+                            {(!invoice.credit_status || invoice.credit_status === 'not_credited') && '◯ No Credit'}
+                          </span>
+                        )}
                       </div>
 
                       <p className="invoice-row__items">
@@ -936,6 +945,17 @@ export default function InvoicesPage() {
                             aria-label={`Edit invoice ${invoice.invoice_number || invoice.id}`}
                           >
                             <Pencil size={16} />
+                          </button>
+                        ) : null}
+                        {invoice.voucher_type === 'sales' && invoice.status !== 'cancelled' ? (
+                          <button
+                            type="button"
+                            className="button button--ghost button--icon"
+                            onClick={() => navigate(`/credit-notes?invoice=${invoice.id}`)}
+                            title="Create credit note"
+                            aria-label={`Create credit note for invoice ${invoice.invoice_number || invoice.id}`}
+                          >
+                            <Plus size={16} />
                           </button>
                         ) : null}
                         {invoice.status === 'cancelled' ? (

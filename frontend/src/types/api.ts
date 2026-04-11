@@ -140,6 +140,7 @@ export type Invoice = {
   company_ifsc_code: string | null;
   voucher_type: 'sales' | 'purchase';
   status: 'active' | 'cancelled';
+  credit_status: 'not_credited' | 'partially_credited' | 'fully_credited' | null;
   tax_inclusive: boolean;
   supplier_invoice_number?: string | null;
   ledger: Ledger | null;
