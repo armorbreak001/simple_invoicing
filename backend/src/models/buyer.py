@@ -22,3 +22,4 @@ class Buyer(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     invoices = relationship("Invoice", back_populates="ledger")
+    credit_notes = relationship("CreditNote", back_populates="buyer")

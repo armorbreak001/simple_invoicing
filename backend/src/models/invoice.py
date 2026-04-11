@@ -40,10 +40,12 @@ class Invoice(Base):
     due_date = Column(DateTime, nullable=True)
     tax_inclusive = Column(Boolean, nullable=False, default=False)
     financial_year_id = Column(Integer, ForeignKey("financial_years.id"), nullable=True)
+    credit_status = Column(String, nullable=False, default="not_credited", index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
     ledger = relationship("Buyer", back_populates="invoices")
     items = relationship("InvoiceItem", back_populates="invoice", cascade="all, delete-orphan")
+    credit_notes = relationship("CreditNote", back_populates="invoice")
 
 
 class InvoiceItem(Base):

@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from src.api.routes import auth, users, products, inventory, invoices, ledgers, company, payments, smtp, email as email_routes, shortcuts, invoice_series as invoice_series_routes, financial_years as financial_years_routes
+from src.api.routes import auth, users, products, inventory, invoices, ledgers, company, payments, smtp, email as email_routes, shortcuts, invoice_series as invoice_series_routes, financial_years as financial_years_routes, credit_notes
 from src.db.base import Base
 from src.db.session import engine
 
@@ -89,6 +89,7 @@ app.include_router(users.router, prefix="/api/users", tags=["users"])
 app.include_router(products.router, prefix="/api/products", tags=["products"])
 app.include_router(inventory.router, prefix="/api/inventory", tags=["inventory"])
 app.include_router(invoices.router, prefix="/api/invoices", tags=["invoices"])
+app.include_router(credit_notes.router, prefix="/api/credit-notes", tags=["credit-notes"])
 app.include_router(ledgers.router, prefix="/api/ledgers", tags=["ledgers"])
 app.include_router(company.router, prefix="/api/company", tags=["company"])
 app.include_router(payments.router, prefix="/api/payments", tags=["payments"])
